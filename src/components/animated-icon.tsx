@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { Dimensions, StyleSheet, View } from 'react-native';
 import Animated, { Easing, Keyframe } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
+import { BrandColors } from '@/constants/theme';
 
-const INITIAL_SCALE_FACTOR = Dimensions.get('screen').height / 90;
-const DURATION = 600;
+const DURATION = 700;
 
 export function AnimatedSplashOverlay() {
   const [animate, setAnimate] = useState(false);
@@ -19,21 +19,25 @@ export function AnimatedSplashOverlay() {
       transform: [{ scale: 1 }],
       opacity: 1,
     },
-    20: {
+    40: {
       opacity: 1,
-    },
-    70: {
-      opacity: 0,
-      easing: Easing.elastic(0.7),
+      transform: [{ scale: 1.05 }],
     },
     100: {
       opacity: 0,
-      transform: [{ scale: 1 }],
-      easing: Easing.elastic(0.7),
+      transform: [{ scale: 1.2 }],
+      easing: Easing.out(Easing.cubic),
     },
   });
 
-  const image = <Image style={styles.image} source={require('@/assets/images/expo-logo.png')} />;
+  const image = (
+    <Image
+      style={styles.image}
+      source={require('@/assets/images/app_logo_transparent.png')}
+      contentFit="contain"
+      transition={200}
+    />
+  );
 
   return animate ? (
     <Animated.View
@@ -44,6 +48,7 @@ export function AnimatedSplashOverlay() {
         }
       })}
       style={styles.splashOverlay}>
+      <View style={styles.haloGlow} />
       {image}
     </Animated.View>
   ) : (
@@ -54,93 +59,95 @@ export function AnimatedSplashOverlay() {
         });
       }}
       style={styles.splashOverlay}>
+      <View style={styles.haloGlow} />
       {image}
     </View>
   );
 }
 
-const keyframe = new Keyframe({
-  0: {
-    transform: [{ scale: INITIAL_SCALE_FACTOR }],
-  },
-  100: {
-    transform: [{ scale: 1 }],
-    easing: Easing.elastic(0.7),
-  },
-});
-
 const logoKeyframe = new Keyframe({
   0: {
-    transform: [{ scale: 1.3 }],
+    transform: [{ scale: 0.8 }, { translateY: 20 }],
     opacity: 0,
   },
-  40: {
-    transform: [{ scale: 1.3 }],
-    opacity: 0,
-    easing: Easing.elastic(0.7),
+  60: {
+    transform: [{ scale: 1.05 }, { translateY: -4 }],
+    opacity: 1,
+    easing: Easing.out(Easing.cubic),
   },
   100: {
     opacity: 1,
-    transform: [{ scale: 1 }],
-    easing: Easing.elastic(0.7),
+    transform: [{ scale: 1 }, { translateY: 0 }],
+    easing: Easing.out(Easing.cubic),
   },
 });
 
-const glowKeyframe = new Keyframe({
+const pulseGlow = new Keyframe({
   0: {
-    transform: [{ rotateZ: '0deg' }],
+    transform: [{ scale: 0.9 }],
+    opacity: 0.4,
+  },
+  50: {
+    transform: [{ scale: 1.25 }],
+    opacity: 0.8,
   },
   100: {
-    transform: [{ rotateZ: '7200deg' }],
+    transform: [{ scale: 0.9 }],
+    opacity: 0.4,
   },
 });
 
-export function AnimatedIcon() {
+export function AnimatedIcon({ size = 120 }: { size?: number }) {
   return (
-    <View style={styles.iconContainer}>
-      <Animated.View entering={glowKeyframe.duration(60 * 1000 * 4)} style={styles.glow}>
-        <Image style={styles.glow} source={require('@/assets/images/logo-glow.png')} />
-      </Animated.View>
-
-      <Animated.View entering={keyframe.duration(DURATION)} style={styles.background} />
-      <Animated.View style={styles.imageContainer} entering={logoKeyframe.duration(DURATION)}>
-        <Image style={styles.image} source={require('@/assets/images/expo-logo.png')} />
+    <View style={[styles.iconContainer, { width: size * 1.3, height: size * 1.3 }]}>
+      <Animated.View
+        entering={pulseGlow.duration(3200)}
+        style={[
+          styles.haloGlow,
+          { width: size * 1.4, height: size * 1.4, borderRadius: (size * 1.4) / 2 },
+        ]}
+      />
+      <Animated.View
+        entering={logoKeyframe.duration(800)}
+        style={[styles.imageContainer, { width: size, height: size }]}>
+        <Image
+          style={{ width: size, height: size }}
+          source={require('@/assets/images/app_logo_transparent.png')}
+          contentFit="contain"
+          transition={300}
+        />
       </Animated.View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  imageContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  glow: {
-    width: 201,
-    height: 201,
-    position: 'absolute',
-  },
   iconContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    width: 128,
-    height: 128,
-    zIndex: 100,
+    position: 'relative',
+  },
+  imageContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 10,
+  },
+  haloGlow: {
+    position: 'absolute',
+    width: 220,
+    height: 220,
+    borderRadius: 110,
+    backgroundColor: 'rgba(200, 169, 110, 0.18)',
+    filter: 'blur(24px)',
   },
   image: {
-    width: 76,
-    height: 71,
-  },
-  background: {
-    borderRadius: 40,
-    experimental_backgroundImage: `linear-gradient(180deg, #3C9FFE, #0274DF)`,
-    width: 128,
-    height: 128,
-    position: 'absolute',
+    width: 140,
+    height: 140,
+    zIndex: 2,
   },
   splashOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: '#208AEF',
+    backgroundColor: BrandColors.navyDark,
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 1000,
