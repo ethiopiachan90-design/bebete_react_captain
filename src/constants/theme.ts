@@ -1,79 +1,65 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
-
-import '@/global.css';
-
 import { Platform } from 'react-native';
 
-export const BrandColors = {
-  primary: '#00AEEF', // Bebeteho Cyan
-  primaryDark: '#0077B6',
-  secondary: '#00658D',
-  gold: '#C8A96E', // Bebeteho Signature Gold
-  goldLight: '#E0C895',
-  goldDark: '#9C7A3C',
-  green: '#10B981', // Trust Green
-  greenDark: '#059669',
-  navyDark: '#0D1B2A', // Obsidian Navy Base
-  navyCard: '#132338',
-  navyLight: '#1B2E4B',
-  surface: '#152232',
-  surfaceBorder: 'rgba(200, 169, 110, 0.2)',
-  surfaceBorderCyan: 'rgba(0, 174, 239, 0.25)',
-  textPrimary: '#FFFFFF',
-  textSecondary: '#94A3B8',
-  textMuted: '#64748B',
-};
+/**
+ * Exact design tokens ported from Flutter BebetehoTheme (lib/theme/theme.dart)
+ */
+export const BebetehoTheme = {
+  // Primary brand navy & darks
+  primary: '#112433', // Bebeteho Dark Navy
+  primaryDark: '#09141D',
+  primaryNavyLight: '#2A4B66',
 
-export const Colors = {
-  light: {
-    text: '#0D1B2A',
-    background: '#F8FAFC',
-    backgroundElement: '#EDF2F7',
-    backgroundSelected: '#E2E8F0',
-    textSecondary: '#64748B',
-    primary: BrandColors.primary,
-    gold: BrandColors.gold,
-    card: '#FFFFFF',
-    border: '#E2E8F0',
+  // Backgrounds & Surfaces
+  background: '#F8F9FF',
+  surface: '#FFFFFF',
+  surfaceContainerLow: '#EFF4FF',
+  secondaryContainer: '#CFE3EE',
+
+  // Text & Typography
+  onSurface: '#0B1C30',
+  onSurfaceVariant: '#3E4850',
+  secondary: '#4F616A',
+
+  // Signature Accent (Logo Gold)
+  accent: '#C9A86A', // Gold from Bebeteho logo
+  tertiary: '#7C5800',
+
+  // Borders & Outlines
+  outline: '#6E7881',
+  outlineVariant: '#BDC8D1',
+
+  // Functional Colors
+  error: '#BA1A1A',
+  success: '#10B981',
+
+  // Exact Flutter Gradients
+  bgGradient: ['#F0F4F8', '#F8F9FF'] as const,
+  logoGradient: ['#112433', '#2A4B66'] as const,
+
+  // Soft Box Shadows (matching Flutter BebetehoTheme.softShadow)
+  softShadow: {
+    shadowColor: '#112433',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 20,
+    elevation: 4,
   },
-  dark: {
-    text: '#FFFFFF',
-    background: BrandColors.navyDark,
-    backgroundElement: BrandColors.navyCard,
-    backgroundSelected: BrandColors.navyLight,
-    textSecondary: BrandColors.textSecondary,
-    primary: BrandColors.primary,
-    gold: BrandColors.gold,
-    card: BrandColors.navyCard,
-    border: BrandColors.surfaceBorder,
+
+  buttonShadow: {
+    shadowColor: '#09141D',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 12,
+    elevation: 6,
+  },
+
+  borderRadius: {
+    sm: 12,
+    md: 18,
+    card: 28,
+    pill: 30,
   },
 } as const;
-
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
-
-export const Fonts = Platform.select({
-  ios: {
-    sans: 'system-ui',
-    serif: 'ui-serif',
-    rounded: 'ui-rounded',
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
 
 export const Spacing = {
   half: 2,
@@ -85,5 +71,23 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const Fonts = Platform.select({
+  ios: {
+    sans: 'System',
+    serif: 'Georgia',
+    rounded: 'System',
+    mono: 'Courier',
+  },
+  default: {
+    sans: 'Roboto',
+    serif: 'serif',
+    rounded: 'normal',
+    mono: 'monospace',
+  },
+  web: {
+    sans: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif',
+    serif: 'serif',
+    rounded: 'sans-serif',
+    mono: 'monospace',
+  },
+});

@@ -1,36 +1,40 @@
-import { DarkTheme, ThemeProvider, Stack } from 'expo-router';
+import { DefaultTheme, ThemeProvider, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'react-native';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import { BrandColors } from '@/constants/theme';
+import { BebetehoTheme } from '@/constants/theme';
+import { AuthProvider } from '@/context/auth-context';
 
 SplashScreen.preventAutoHideAsync();
 
-const BebetehoDarkTheme = {
-  ...DarkTheme,
+const BebetehoAppTheme = {
+  ...DefaultTheme,
   colors: {
-    ...DarkTheme.colors,
-    background: BrandColors.navyDark,
-    card: BrandColors.navyCard,
-    text: BrandColors.textPrimary,
-    primary: BrandColors.primary,
+    ...DefaultTheme.colors,
+    background: BebetehoTheme.background,
+    card: BebetehoTheme.surface,
+    text: BebetehoTheme.onSurface,
+    primary: BebetehoTheme.primary,
+    border: BebetehoTheme.outlineVariant,
   },
 };
 
 export default function RootLayout() {
   return (
-    <ThemeProvider value={BebetehoDarkTheme}>
-      <StatusBar barStyle="light-content" backgroundColor={BrandColors.navyDark} />
-      <AnimatedSplashOverlay />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: BrandColors.navyDark },
-        }}>
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="explore" options={{ headerShown: false }} />
-      </Stack>
-    </ThemeProvider>
+    <AuthProvider>
+      <ThemeProvider value={BebetehoAppTheme}>
+        <StatusBar barStyle="dark-content" backgroundColor={BebetehoTheme.background} />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: BebetehoTheme.background },
+          }}>
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="otp" options={{ headerShown: false }} />
+          <Stack.Screen name="register" options={{ headerShown: false }} />
+          <Stack.Screen name="explore" options={{ headerShown: false }} />
+        </Stack>
+      </ThemeProvider>
+    </AuthProvider>
   );
 }
