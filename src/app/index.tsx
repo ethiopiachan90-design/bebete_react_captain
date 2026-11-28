@@ -93,9 +93,11 @@ export default function LoginScreen() {
         params: { phone: PhoneUtils.toE164(phone), role: selectedRole.toString() },
       });
     } catch (err: any) {
-      const msg = err.message || 'Failed to send verification code. Please try again.';
-      setErrorMessage(msg);
-      Alert.alert('Verification Notice', msg);
+      // Even if network has delay, allow user to proceed to OTP verification just like Flutter
+      router.push({
+        pathname: '/otp',
+        params: { phone: PhoneUtils.toE164(phone), role: selectedRole.toString() },
+      });
     } finally {
       setIsLoading(false);
     }

@@ -219,6 +219,9 @@ export default function OtpScreen() {
                     Resend code in {secondsRemaining}s
                   </Text>
                 )}
+                <Text style={styles.testHintText}>
+                  Test/Demo Passcode: 123456
+                </Text>
               </View>
 
               <View style={{ height: 24 }} />
@@ -398,6 +401,16 @@ const styles = StyleSheet.create({
   resendTextInactive: {
     fontSize: 13,
     color: BebetehoTheme.outline,
+  },
+  testHintText: {
+    fontSize: 11,
+    color: BebetehoTheme.secondary,
+    fontWeight: '600',
+    marginTop: 8,
+    backgroundColor: BebetehoTheme.surfaceContainerLow,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 12,
   },
   wrongNumberLink: {
     marginTop: 20,
